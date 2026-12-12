@@ -21,15 +21,15 @@
                 <div>
                     <p class="intro-label">Codebuddy</p>
                     <h1 id="login-title">对话演示</h1>
-                    <p>发送一条消息，体验逐字显示的模拟回复。</p>
+                    <p>登录后与 CodeBuddy 对话，实时查看回复和工具进度。</p>
                 </div>
             </div>
             <form id="login-form" class="login-form">
                 <h2>登录</h2>
                 <label for="employee-id">工号</label>
-                <input id="employee-id" name="employeeId" type="text" autocomplete="username" value="1001" required>
+                <input id="employee-id" name="employeeId" type="text" autocomplete="username" required>
                 <label for="employee-name">姓名</label>
-                <input id="employee-name" name="name" type="text" autocomplete="name" value="张三" required>
+                <input id="employee-name" name="name" type="text" autocomplete="name" required>
                 <p id="login-error" class="error" role="alert" hidden></p>
                 <button id="login-button" class="primary" type="submit">进入对话 <span aria-hidden="true">→</span></button>
             </form>
@@ -37,7 +37,7 @@
 
         <section id="chat-view" class="chat-layout" aria-labelledby="chat-title" hidden>
             <header class="chat-header">
-                <h1 id="chat-title">对话演示</h1>
+                <h1 id="chat-title">CodeBuddy 对话</h1>
                 <div class="account">
                     <div class="identity"><strong id="current-name"></strong><small id="current-id"></small></div>
                     <button id="logout-button" class="secondary" type="button">退出登录</button>
