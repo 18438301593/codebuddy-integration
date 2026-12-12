@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>文件提交 · Codebuddy</title>
+    <link rel="stylesheet" href="/chat.css">
+    <script src="/upload.js" defer></script>
+</head>
+<body>
+    <header class="masthead">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">···</span>Codebuddy</div>
+        <nav class="page-switch" aria-label="页面切换">
+            <a href="/">对话</a>
+            <a href="/upload.html" aria-current="page">文件提交</a>
+        </nav>
+    </header>
+
+    <main class="workspace">
+        <p id="upload-auth-status" class="loading" role="status">正在读取登录状态…</p>
+        <section id="upload-view" class="chat-layout upload-layout" aria-labelledby="upload-title" hidden>
+            <header class="chat-header">
+                <h1 id="upload-title">文件提交</h1>
+                <div class="account">
+                    <div class="identity"><strong id="upload-user-name"></strong><small id="upload-user-id"></small></div>
+                    <button id="upload-logout" class="secondary" type="button">退出登录</button>
+                </div>
+            </header>
+
+            <section class="upload-result" aria-labelledby="result-title" tabindex="0">
+                <h2 id="result-title">处理结果</h2>
+                <p id="upload-status" class="upload-status" role="status">处理结果将在这里显示。</p>
+                <pre id="upload-result" class="bubble upload-output" hidden></pre>
+            </section>
+
+            <form id="upload-form" class="composer" action="/api/student-upload" method="post"
+                  enctype="multipart/form-data" novalidate>
+                <p id="upload-error" class="error" role="alert" hidden></p>
+                <div class="upload-fields">
+                    <label for="student-id">
+                        <span>学号</span>
+                        <input id="student-id" name="studentId" type="text" inputmode="numeric"
+                               pattern="[0-9]+" placeholder="输入数字学号" required>
+                    </label>
+                    <label for="student-file">
+                        <span>文件</span>
+                        <input id="student-file" name="file" type="file" required>
+                    </label>
+                    <button id="upload-send" class="primary" type="submit">发送 <span aria-hidden="true">↑</span></button>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

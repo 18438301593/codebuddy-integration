@@ -10,6 +10,10 @@
 <body>
     <header class="masthead">
         <div class="brand"><span class="brand-mark" aria-hidden="true">···</span>Codebuddy</div>
+        <nav class="page-switch" aria-label="页面切换">
+            <a href="/" aria-current="page">对话</a>
+            <a href="/upload.html">文件提交</a>
+        </nav>
     </header>
 
     <main class="workspace">
@@ -21,7 +25,7 @@
                 <div>
                     <p class="intro-label">Codebuddy</p>
                     <h1 id="login-title">对话演示</h1>
-                    <p>登录后与 CodeBuddy 对话，实时查看回复和工具进度。</p>
+                    <p id="login-description">登录后与 CodeBuddy 对话，实时查看回复和工具进度。</p>
                 </div>
             </div>
             <form id="login-form" class="login-form">
@@ -31,7 +35,7 @@
                 <label for="employee-name">姓名</label>
                 <input id="employee-name" name="name" type="text" autocomplete="name" required>
                 <p id="login-error" class="error" role="alert" hidden></p>
-                <button id="login-button" class="primary" type="submit">进入对话 <span aria-hidden="true">→</span></button>
+                <button id="login-button" class="primary" type="submit"><span id="login-action">进入对话</span><span aria-hidden="true">→</span></button>
             </form>
         </section>
 

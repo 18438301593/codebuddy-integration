@@ -18,6 +18,10 @@ button:disabled { cursor: wait; opacity: .6; }
 :focus-visible { outline: 3px solid #4f956c; outline-offset: 3px; }
 
 .masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     max-width: 1056px;
     margin: 0 auto;
     padding: 28px 28px 12px;
@@ -42,6 +46,26 @@ button:disabled { cursor: wait; opacity: .6; }
     font-size: 24px;
     line-height: 1;
 }
+
+.page-switch {
+    display: inline-flex;
+    gap: 3px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #f8faf7;
+}
+.page-switch a {
+    padding: 7px 12px;
+    border-radius: 8px;
+    color: var(--green);
+    font-size: .86rem;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.page-switch a:hover { background: #e6f1e7; }
+.page-switch a[aria-current="page"] { background: var(--green); color: white; }
 
 .workspace { max-width: 1056px; margin: 0 auto; padding: 36px 28px 56px; }
 .loading { padding: 24px; text-align: center; color: var(--muted); }
@@ -94,7 +118,7 @@ button:disabled { cursor: wait; opacity: .6; }
 .login-form { display: grid; align-content: center; gap: 10px; padding: 48px clamp(24px, 6vw, 68px); }
 .login-form h2 { margin: 0 0 16px; font-size: 1.65rem; }
 .login-form label { font-size: .92rem; font-weight: 650; }
-.login-form input, .composer textarea {
+.login-form input, .composer textarea, .upload-fields input {
     width: 100%;
     padding: 12px 14px;
     border: 1px solid var(--line);
@@ -176,6 +200,28 @@ button:disabled { cursor: wait; opacity: .6; }
 #compose-hint { margin: 9px 0 0; color: var(--muted); font-size: .8rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+.upload-result { overflow: auto; padding: 26px; background: #f8faf7; }
+.upload-result h2 { margin: 0 0 10px; font-size: 1rem; }
+.upload-status { margin: 0; color: var(--muted); font-size: .9rem; }
+.upload-output { margin-top: 12px; font: inherit; line-height: 1.65; }
+.upload-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; align-items: end; gap: 12px; }
+.upload-fields label { display: grid; gap: 6px; min-width: 0; font-size: .9rem; font-weight: 650; }
+.upload-fields input { min-width: 0; min-height: 44px; padding-block: 8px; font-weight: 400; }
+.upload-fields input[type="file"] { padding: 4px 8px 4px 4px; }
+.upload-fields input::file-selector-button {
+    min-height: 34px;
+    margin-inline-end: 8px;
+    padding-inline: 10px;
+    border: 0;
+    border-radius: 6px;
+    background: #e6f1e7;
+    color: var(--green);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+.upload-fields input[aria-invalid="true"] { border-color: #a74037; }
+
 @media (max-width: 650px) {
     .masthead { padding: 18px 14px 8px; }
     .workspace { padding: 16px 14px 24px; }
@@ -188,4 +234,7 @@ button:disabled { cursor: wait; opacity: .6; }
     .chat-header, .transcript, .composer { padding: 14px; }
     .chat-header, .account { gap: 8px; }
     .secondary { padding-inline: 9px; font-size: .82rem; }
+    .upload-result { padding: 14px; }
+    .upload-fields { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .upload-layout { min-height: 460px; }
 }

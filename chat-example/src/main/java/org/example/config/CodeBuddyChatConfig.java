@@ -5,8 +5,10 @@ import java.time.Duration;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import com.codebuddy.chat.CodeBuddyAcp;
 import com.codebuddy.chat.CodeBuddyChat;
 import com.codebuddy.chat.CodeBuddyConfig;
+import com.codebuddy.chat.CodeBuddyFileLookup;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
@@ -25,8 +27,18 @@ public class CodeBuddyChatConfig {
     }
 
     @Bean
-    public CodeBuddyChat codeBuddyChat(CodeBuddyConfig config) {
-        return new CodeBuddyChat(config);
+    public CodeBuddyAcp codeBuddyAcp(CodeBuddyConfig config) {
+        return new CodeBuddyAcp(config);
+    }
+
+    @Bean
+    public CodeBuddyChat codeBuddyChat(CodeBuddyAcp acp) {
+        return new CodeBuddyChat(acp);
+    }
+
+    @Bean
+    public CodeBuddyFileLookup codeBuddyFileLookup(CodeBuddyAcp acp) {
+        return new CodeBuddyFileLookup(acp);
     }
 
     @Bean(destroyMethod = "shutdownNow")

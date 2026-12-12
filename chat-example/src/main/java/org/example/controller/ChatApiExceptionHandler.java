@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
 
-@RestControllerAdvice(assignableTypes = {ChatController.class, LoginController.class})
+@RestControllerAdvice(assignableTypes = {ChatController.class, LoginController.class, StudentUploadController.class})
 public class ChatApiExceptionHandler {
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<ProblemDetail> handleError(ResponseStatusException error) {

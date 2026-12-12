@@ -17,6 +17,15 @@ const messageInput = document.querySelector("#message");
 const sendButton = document.querySelector("#send-button");
 const chatError = document.querySelector("#chat-error");
 const replyStatus = document.querySelector("#reply-status");
+const returnToUpload = new URLSearchParams(window.location.search).get("next") === "upload";
+
+if (returnToUpload) {
+    document.querySelector("#login-title").textContent = "文件提交";
+    document.querySelector("#login-description").textContent = "登录后提交学号和文件，查看查询结果。";
+    document.querySelector("#login-action").textContent = "进入文件提交";
+    document.querySelector('.page-switch [aria-current="page"]').removeAttribute("aria-current");
+    document.querySelector('.page-switch a[href="/upload.html"]').setAttribute("aria-current", "page");
+}
 
 let activeRequest = null;
 let loggingOut = false;
@@ -74,6 +83,10 @@ function showLogin(message = "") {
 }
 
 function showChat(user) {
+    if (returnToUpload) {
+        window.location.replace("/upload.html");
+        return;
+    }
     loading.hidden = true;
     loginView.hidden = true;
     chatView.hidden = false;
