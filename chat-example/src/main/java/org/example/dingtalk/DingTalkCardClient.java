@@ -37,7 +37,7 @@ final class DingTalkCardClient {
                 "outTrackId", outTrackId,
                 "callbackType", "STREAM",
                 "userIdType", 1,
-                "cardData", cardData("收到消息，正在准备演示…", "2")));
+                "cardData", cardData("正在等待 CodeBuddy 回复…", "2")));
         if (group) {
             request.put("openSpaceId", "dtv1.card//IM_GROUP." + recipient);
             request.put("imGroupOpenSpaceModel", Map.of("supportForward", true));

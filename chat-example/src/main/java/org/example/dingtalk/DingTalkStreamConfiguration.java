@@ -2,7 +2,10 @@ package org.example.dingtalk;
 
 import java.net.http.HttpClient;
 import java.time.Duration;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
 
+import com.codebuddy.chat.CodeBuddyChat;
 import com.dingtalk.open.app.api.OpenDingTalkClient;
 import com.dingtalk.open.app.api.OpenDingTalkStreamClientBuilder;
 import com.dingtalk.open.app.api.callback.DingTalkStreamTopics;
@@ -12,6 +15,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.util.Assert;
@@ -25,7 +29,9 @@ class DingTalkStreamConfiguration {
             @Value("${dingtalk.stream.app-key}") String appKey,
             @Value("${dingtalk.stream.app-secret}") String appSecret,
             @Value("${dingtalk.ai-card.template-id:}") String templateId,
-            @Qualifier("dingTalkCardExecutor") ThreadPoolTaskExecutor cardExecutor) throws Exception {
+            @Qualifier("dingTalkCardExecutor") ThreadPoolTaskExecutor cardExecutor,
+            @Qualifier("dingTalkScheduler") ScheduledExecutorService scheduler,
+            CodeBuddyChat codeBuddy, StringRedisTemplate redis) throws Exception {
         Assert.hasText(appKey, "dingtalk.stream.app-key is required when DingTalk Stream is enabled");
         Assert.hasText(appSecret, "dingtalk.stream.app-secret is required when DingTalk Stream is enabled");
 
@@ -36,8 +42,9 @@ class DingTalkStreamConfiguration {
         requestFactory.setReadTimeout(Duration.ofSeconds(5));
         RestClient replyClient = RestClient.builder().requestFactory(requestFactory).build();
         RestClient openApi = replyClient.mutate().baseUrl("https://api.dingtalk.com").build();
+        DingTalkConversationService conversations = new DingTalkConversationService(codeBuddy, redis, scheduler);
         DingTalkAiCardReply cardReply = new DingTalkAiCardReply(
-                new DingTalkCardClient(openApi, appKey, appSecret), cardExecutor, templateId);
+                new DingTalkCardClient(openApi, appKey, appSecret), conversations, cardExecutor, scheduler, templateId);
 
         return OpenDingTalkStreamClientBuilder.custom()
                 .credential(new AuthClientCredential(appKey, appSecret))
@@ -54,5 +61,12 @@ class DingTalkStreamConfiguration {
         executor.setMaxPoolSize(4);
         executor.setQueueCapacity(16);
         return executor;
+    }
+
+    @Bean(defaultCandidate = false, destroyMethod = "shutdownNow")
+    ScheduledExecutorService dingTalkScheduler() {
+        var scheduler = new ScheduledThreadPoolExecutor(4, Thread.ofPlatform().name("dingtalk-update-", 0).factory());
+        scheduler.setRemoveOnCancelPolicy(true);
+        return scheduler;
     }
 }
