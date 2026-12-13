@@ -2,6 +2,10 @@ server:
   port: 8081
 
 spring:
+  config:
+    import:
+      - optional:file:./chat-example/config/dingtalk-local.yml
+      - optional:file:./config/dingtalk-local.yml
   application:
     name: codebuddy
   data:
@@ -13,3 +17,11 @@ spring:
     data:
       redis:
         namespace: "codebuddy:session"
+
+dingtalk:
+  stream:
+    enabled: false
+    app-key: ${DINGTALK_APP_KEY:}
+    app-secret: ${DINGTALK_APP_SECRET:}
+  ai-card:
+    template-id: ${DINGTALK_CARD_TEMPLATE_ID:97ded6af-b5b5-45e1-ab8c-f07ea135a867.schema}
